@@ -1,0 +1,388 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    transition: background 0.5s ease;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1.1em;
+    background: rgba(255,255,255,0.2);
+    padding: 10px 20px;
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    display: inline-flex;
+}
+
+.status-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #ff6b6b;
+    animation: pulse 2s infinite;
+    box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+}
+
+.status-indicator.active {
+    background-color: #51cf66;
+    box-shadow: 0 0 10px rgba(81, 207, 102, 0.5);
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        opacity: 1; 
+        transform: scale(1);
+    }
+    50% { 
+        opacity: 0.7; 
+        transform: scale(1.1);
+    }
+}
+
+.house {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+    min-height: 400px;
+}
+
+.house::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: linear-gradient(135deg, #8b7355 0%, #6b5b3d 100%);
+    border-radius: 20px 20px 0 0;
+}
+
+.room {
+    position: relative;
+    min-height: 350px;
+    background: linear-gradient(135deg, #fff9e6 0%, #ffe8cc 100%);
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 60px;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.room-label {
+    position: absolute;
+    top: -50px;
+    left: 20px;
+    font-weight: bold;
+    font-size: 1.2em;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+/* Lámpara elegante */
+.lamp {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    z-index: 10;
+}
+
+.lamp-base {
+    width: 60px;
+    height: 8px;
+    background: linear-gradient(135deg, #4a4a4a 0%, #2a2a2a 100%);
+    border-radius: 4px;
+    margin: 0 auto;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.lamp-pole {
+    width: 6px;
+    height: 120px;
+    background: linear-gradient(135deg, #6b6b6b 0%, #4a4a4a 100%);
+    margin: 0 auto;
+    border-radius: 3px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+.lamp-shade {
+    width: 100px;
+    height: 60px;
+    background: linear-gradient(135deg, #f0f0f0 0%, #d0d0d0 100%);
+    border-radius: 50px 50px 10px 10px;
+    margin: -5px auto 0;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+.lamp-light {
+    width: 80px;
+    height: 40px;
+    background: radial-gradient(ellipse, rgba(255, 255, 200, 0) 0%, rgba(255, 255, 200, 0) 100%);
+    border-radius: 50px 50px 10px 10px;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.lamp.on .lamp-shade {
+    background: linear-gradient(135deg, #fff9e6 0%, #ffe8cc 100%);
+    box-shadow: 0 5px 25px rgba(255, 220, 100, 0.6);
+}
+
+.lamp.on .lamp-light {
+    background: radial-gradient(ellipse, rgba(255, 255, 200, 0.8) 0%, rgba(255, 255, 150, 0.4) 50%, rgba(255, 255, 200, 0) 100%);
+    box-shadow: 0 0 30px rgba(255, 220, 100, 0.8), 0 0 60px rgba(255, 220, 100, 0.4);
+}
+
+.lamp.on ~ .room {
+    background: linear-gradient(135deg, #fffef5 0%, #fff5e6 100%);
+    box-shadow: inset 0 2px 10px rgba(255, 220, 100, 0.3);
+}
+
+/* Efecto de luz en la habitación cuando está encendida */
+.room::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at top right, rgba(255, 255, 200, 0.3) 0%, transparent 70%);
+    border-radius: 15px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.lamp.on ~ .room::after {
+    opacity: 1;
+}
+
+.furniture {
+    position: absolute;
+    font-size: 3em;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+    transition: transform 0.3s ease;
+}
+
+.furniture:hover {
+    transform: scale(1.1);
+}
+
+.sofa {
+    bottom: 40px;
+    left: 30px;
+}
+
+.tv {
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.table {
+    bottom: 100px;
+    right: 40px;
+}
+
+.controls {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+    color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(108, 117, 125, 0.4);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.info {
+    margin-top: 25px;
+}
+
+.info p {
+    margin: 12px 0;
+    font-size: 1.1em;
+    color: #495057;
+}
+
+.clap-count {
+    font-weight: bold;
+    color: #667eea;
+    font-size: 1.3em;
+}
+
+.prediction {
+    font-size: 1em;
+    color: #6c757d;
+    font-style: italic;
+}
+
+#prediction {
+    font-weight: bold;
+    color: #667eea;
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 2em;
+    }
+
+    .house {
+        padding: 25px;
+        min-height: 300px;
+    }
+
+    .room {
+        min-height: 280px;
+        padding: 20px;
+    }
+
+    .lamp {
+        top: 15px;
+        right: 20px;
+    }
+
+    .lamp-pole {
+        height: 100px;
+    }
+
+    .lamp-shade {
+        width: 80px;
+        height: 50px;
+    }
+
+    .lamp-light {
+        width: 60px;
+        height: 30px;
+    }
+
+    .furniture {
+        font-size: 2em;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        font-size: 1em;
+        display: block;
+        width: 100%;
+        margin: 8px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.6em;
+    }
+
+    .house {
+        padding: 20px;
+    }
+
+    .room {
+        min-height: 250px;
+    }
+
+    .lamp-pole {
+        height: 80px;
+    }
+
+    .lamp-shade {
+        width: 70px;
+        height: 45px;
+    }
+}

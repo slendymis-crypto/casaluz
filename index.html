@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa Inteligente - Control por Aplausos</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/speech-commands@0.4.0/dist/speech-commands.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏠 Casa Inteligente</h1>
+            <div class="status">
+                <span id="status-text">Inicializando...</span>
+                <div class="status-indicator" id="status-indicator"></div>
+            </div>
+        </header>
+
+        <div class="house">
+            <div class="room">
+                <div class="room-label">Sala de Estar</div>
+                <div class="lamp" id="lamp">
+                    <div class="lamp-base"></div>
+                    <div class="lamp-pole"></div>
+                    <div class="lamp-shade">
+                        <div class="lamp-light" id="lamp-light"></div>
+                    </div>
+                </div>
+                <div class="furniture sofa">🛋️</div>
+                <div class="furniture tv">📺</div>
+                <div class="furniture table">🪑</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="start-btn" class="btn btn-primary">Iniciar Reconocimiento</button>
+            <button id="stop-btn" class="btn btn-secondary" disabled>Detener</button>
+            <div class="info">
+                <p>👏 Aplaude para encender/apagar la lámpara</p>
+                <p class="clap-count">Aplausos detectados: <span id="clap-count">0</span></p>
+                <p class="prediction">Clase detectada: <span id="prediction">-</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
